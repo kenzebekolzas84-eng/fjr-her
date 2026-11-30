@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #190d18, #54233e, #1b101d);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+.container {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+h1 {
+    font-size: 38px;
+    color: #ffb6d0;
+    margin-bottom: 25px;
+}
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 15px auto;
+}
+button {
+    background: #e95c91;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff8ab5;
+    transform: scale(1.05);
+}
+.page {
+    display: none;
+    animation: appear 1s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8ab5;
+    font-size: 22px;
+    animation: fly 7s linear infinite;
+    pointer-events: none;
+}
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.photo {
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ffb6d0;
+    margin: 20px;
+}
+.letter {
+    background: rgba(255,255,255,0.09);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 650px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.small {
+    font-size: 15px;
+    color: #ffb6d0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- СТРАНИЦА 1 -->
+    <section class="page active" id="page1">
+        <h1>Для тебя ❤️</h1>
+        <p>
+        Я долго думал, как выразить то,
+        что у меня на душе...
+        </p>
+        <p>
+        Поэтому решил создать для тебя
+        кое-что особенное.
+        </p>
+        <button onclick="nextPage(2)">
+        Открыть ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 2 -->
+    <section class="page" id="page2">
+        <h1>Наши воспоминания 🌹</h1>
+        <p>
+        Я не хочу забывать хорошие моменты,
+        которые у нас были.
+        </p>
+        <p>
+        Каждое воспоминание занимает
+        особое место в моём сердце.
+        </p>
+        <!-- Добавь сюда свою фотографию -->
+        <img src="photo.jpg" class="photo" alt="Наше фото">
+        <button onclick="nextPage(3)">
+        Дальше ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 3 -->
+    <section class="page" id="page3">
+        <h1>Мне действительно жаль...</h1>
+        <div class="letter">
+            <p>
+            Я понимаю, что своими поступками
+            мог причинить тебе боль.
+            </p>
+            <p>
+            Я не хочу оправдываться или
+            перекладывать ответственность.
+            Мне действительно жаль за то,
+            что произошло.
+            </p>
+            <p>
+            Я понимаю, что одного сообщения
+            недостаточно, чтобы вернуть доверие.
+            </p>
+            <p>
+            Я хочу становиться лучше не только
+            на словах, но и на деле.
+            </p>
+        </div>
+        <button onclick="nextPage(4)">
+        Последнее письмо 💌
+        </button>
+    </section>
+    <!-- СТРАНИЦА 4 -->
+    <section class="page" id="page4">
+        <h1>От всего сердца ❤️</h1>
+        <div class="letter">
+            <p>
+            Я не прошу тебя забыть всё плохое
+            или сразу меня простить.
+            </p>
+            <p>
+            Просто хочу, чтобы ты знала:
+            ты была и остаёшься важным
+            человеком в моей жизни.
+            </p>
+            <p>
+            Спасибо за все хорошие моменты,
+            которые у нас были.
+            </p>
+            <p>
+            Прости меня, если сможешь.
+            </p>
+            <h2 style="color:#ffb6d0; margin-top:25px;">
+            ❤️
+            </h2>
+        </div>
+        <p class="small">
+        Этот сайт я создал специально для тебя.
+        </p>
+    </section>
+</div>
+<script>
+function nextPage(number) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById('page' + number)
+        .classList.add('active');
+    window.scrollTo(0, 0);
+}
+// Анимация сердечек
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #190d18, #54233e, #1b101d);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+.container {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+h1 {
+    font-size: 38px;
+    color: #ffb6d0;
+    margin-bottom: 25px;
+}
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 15px auto;
+}
+button {
+    background: #e95c91;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff8ab5;
+    transform: scale(1.05);
+}
+.page {
+    display: none;
+    animation: appear 1s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8ab5;
+    font-size: 22px;
+    animation: fly 7s linear infinite;
+    pointer-events: none;
+}
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.photo {
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ffb6d0;
+    margin: 20px;
+}
+.letter {
+    background: rgba(255,255,255,0.09);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 650px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.small {
+    font-size: 15px;
+    color: #ffb6d0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- СТРАНИЦА 1 -->
+    <section class="page active" id="page1">
+        <h1>Для тебя ❤️</h1>
+        <p>
+        Я долго думал, как выразить то,
+        что у меня на душе...
+        </p>
+        <p>
+        Поэтому решил создать для тебя
+        кое-что особенное.
+        </p>
+        <button onclick="nextPage(2)">
+        Открыть ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 2 -->
+    <section class="page" id="page2">
+        <h1>Наши воспоминания 🌹</h1>
+        <p>
+        Я не хочу забывать хорошие моменты,
+        которые у нас были.
+        </p>
+        <p>
+        Каждое воспоминание занимает
+        особое место в моём сердце.
+        </p>
+        <!-- Добавь сюда свою фотографию -->
+        <img src="photo.jpg" class="photo" alt="Наше фото">
+        <button onclick="nextPage(3)">
+        Дальше ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 3 -->
+    <section class="page" id="page3">
+        <h1>Мне действительно жаль...</h1>
+        <div class="letter">
+            <p>
+            Я понимаю, что своими поступками
+            мог причинить тебе боль.
+            </p>
+            <p>
+            Я не хочу оправдываться или
+            перекладывать ответственность.
+            Мне действительно жаль за то,
+            что произошло.
+            </p>
+            <p>
+            Я понимаю, что одного сообщения
+            недостаточно, чтобы вернуть доверие.
+            </p>
+            <p>
+            Я хочу становиться лучше не только
+            на словах, но и на деле.
+            </p>
+        </div>
+        <button onclick="nextPage(4)">
+        Последнее письмо 💌
+        </button>
+    </section>
+    <!-- СТРАНИЦА 4 -->
+    <section class="page" id="page4">
+        <h1>От всего сердца ❤️</h1>
+        <div class="letter">
+            <p>
+            Я не прошу тебя забыть всё плохое
+            или сразу меня простить.
+            </p>
+            <p>
+            Просто хочу, чтобы ты знала:
+            ты была и остаёшься важным
+            человеком в моей жизни.
+            </p>
+            <p>
+            Спасибо за все хорошие моменты,
+            которые у нас были.
+            </p>
+            <p>
+            Прости меня, если сможешь.
+            </p>
+            <h2 style="color:#ffb6d0; margin-top:25px;">
+            ❤️
+            </h2>
+        </div>
+        <p class="small">
+        Этот сайт я создал специально для тебя.
+        </p>
+    </section>
+</div>
+<script>
+function nextPage(number) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById('page' + number)
+        .classList.add('active');
+    window.scrollTo(0, 0);
+}
+// Анимация сердечек
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #190d18, #54233e, #1b101d);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+.container {
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+h1 {
+    font-size: 38px;
+    color: #ffb6d0;
+    margin-bottom: 25px;
+}
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 15px auto;
+}
+button {
+    background: #e95c91;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff8ab5;
+    transform: scale(1.05);
+}
+.page {
+    display: none;
+    animation: appear 1s ease;
+}
+.page.active {
+    display: block;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8ab5;
+    font-size: 22px;
+    animation: fly 7s linear infinite;
+    pointer-events: none;
+}
+@keyframes fly {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+.photo {
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid #ffb6d0;
+    margin: 20px;
+}
+.letter {
+    background: rgba(255,255,255,0.09);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 650px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.small {
+    font-size: 15px;
+    color: #ffb6d0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- СТРАНИЦА 1 -->
+    <section class="page active" id="page1">
+        <h1>Для тебя ❤️</h1>
+        <p>
+        Я долго думал, как выразить то,
+        что у меня на душе...
+        </p>
+        <p>
+        Поэтому решил создать для тебя
+        кое-что особенное.
+        </p>
+        <button onclick="nextPage(2)">
+        Открыть ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 2 -->
+    <section class="page" id="page2">
+        <h1>Наши воспоминания 🌹</h1>
+        <p>
+        Я не хочу забывать хорошие моменты,
+        которые у нас были.
+        </p>
+        <p>
+        Каждое воспоминание занимает
+        особое место в моём сердце.
+        </p>
+        <!-- Добавь сюда свою фотографию -->
+        <img src="photo.jpg" class="photo" alt="Наше фото">
+        <button onclick="nextPage(3)">
+        Дальше ❤️
+        </button>
+    </section>
+    <!-- СТРАНИЦА 3 -->
+    <section class="page" id="page3">
+        <h1>Мне действительно жаль...</h1>
+        <div class="letter">
+            <p>
+            Я понимаю, что своими поступками
+            мог причинить тебе боль.
+            </p>
+            <p>
+            Я не хочу оправдываться или
+            перекладывать ответственность.
+            Мне действительно жаль за то,
+            что произошло.
+            </p>
+            <p>
+            Я понимаю, что одного сообщения
+            недостаточно, чтобы вернуть доверие.
+            </p>
+            <p>
+            Я хочу становиться лучше не только
+            на словах, но и на деле.
+            </p>
+        </div>
+        <button onclick="nextPage(4)">
+        Последнее письмо 💌
+        </button>
+    </section>
+    <!-- СТРАНИЦА 4 -->
+    <section class="page" id="page4">
+        <h1>От всего сердца ❤️</h1>
+        <div class="letter">
+            <p>
+            Я не прошу тебя забыть всё плохое
+            или сразу меня простить.
+            </p>
+            <p>
+            Просто хочу, чтобы ты знала:
+            ты была и остаёшься важным
+            человеком в моей жизни.
+            </p>
+            <p>
+            Спасибо за все хорошие моменты,
+            которые у нас были.
+            </p>
+            <p>
+            Прости меня, если сможешь.
+            </p>
+            <h2 style="color:#ffb6d0; margin-top:25px;">
+            ❤️
+            </h2>
+        </div>
+        <p class="small">
+        Этот сайт я создал специально для тебя.
+        </p>
+    </section>
+</div>
+<script>
+function nextPage(number) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+    document.getElementById('page' + number)
+        .classList.add('active');
+    window.scrollTo(0, 0);
+}
+// Анимация сердечек
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
